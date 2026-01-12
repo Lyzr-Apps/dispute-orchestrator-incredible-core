@@ -1,0 +1,56 @@
+{
+  "agent_name": "Decision Presenter Agent",
+  "agent_id": "696531c5ee6d749fb303cd3b",
+  "test_message": "Present decision for approved dispute: $299 TechGadgets charge reversed due to non-delivery and merchant non-response, meets SOP criteria for chargeback",
+  "expected_purpose": "customer-friendly decision presentation",
+  "timestamp": "2026-01-12T17:41:49.210281",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "decision": "APPROVED",
+      "customer_message": "Good news! Your dispute regarding the $299 charge from TechGadgets has been approved. Our review confirmed that the item was not delivered and the merchant did not respond to our requests. As a result, we have reversed the charge in accordance with our policies.",
+      "key_reasons": [
+        "No delivery of the purchased item.",
+        "Merchant failed to respond within the required timeframe.",
+        "Dispute met all standard procedures and criteria for chargeback approval."
+      ],
+      "next_steps": [
+        {
+          "step": "Check your account to verify the $299 has been credited back.",
+          "deadline": "Within 1 business day",
+          "responsibility": "customer"
+        },
+        {
+          "step": "No further action is required from you at this time.",
+          "deadline": "N/A",
+          "responsibility": "customer"
+        }
+      ],
+      "timeline": {
+        "estimated_resolution_date": "2024-06-14",
+        "review_period_days": 0
+      },
+      "required_customer_actions": [
+        "Review your account statement for the returned funds.",
+        "Contact us if the credit does not appear within 1 business day."
+      ],
+      "contact_information": {
+        "support_phone": "1-800-555-1234",
+        "support_email": "support@yourbank.com",
+        "case_reference": "DG-20240613-299"
+      },
+      "appeal_information": {
+        "can_appeal": false,
+        "appeal_deadline": "",
+        "appeal_process": "Since your dispute was approved and the charge has been reversed, an appeal is not necessary."
+      }
+    },
+    "metadata": {
+      "agent_name": "Decision Presenter Agent",
+      "timestamp": "2024-06-13T15:50:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"decision\": \"APPROVED\",\n    \"customer_message\": \"Good news! Your dispute regarding the $299 charge from TechGadgets has been approved. Our review confirmed that the item was not delivered and the merchant did not respond to our requests. As a result, we have reversed the charge in accordance with our policies.\",\n    \"key_reasons\": [\n      \"No delivery of the purchased item.\",\n      \"Merchant failed to respond within the required timeframe.\",\n      \"Dispute met all standard procedures and criteria for chargeback approval.\"\n    ],\n    \"next_steps\": [\n      {\n        \"step\": \"Check your account to verify the $299 has been credited back.\",\n        \"deadline\": \"Within 1 business day\",\n        \"responsibility\": \"customer\"\n      },\n      {\n        \"step\": \"No further action is required from you at this time.\",\n        \"deadline\": \"N/A\",\n        \"responsibility\": \"customer\"\n      }\n    ],\n    \"timeline\": {\n      \"estimated_resolution_date\": \"2024-06-14\",\n      \"review_period_days\": 0\n    },\n    \"required_customer_actions\": [\n      \"Review your account statement for the returned funds.\",\n      \"Contact us if the credit does not appear within 1 business day.\"\n    ],\n    \"contact_information\": {\n      \"support_phone\": \"1-800-555-1234\",\n      \"support_email\": \"support@yourbank.com\",\n      \"case_reference\": \"DG-20240613-299\"\n    },\n    \"appeal_information\": {\n      \"can_appeal\": false,\n      \"appeal_deadline\": \"\",\n      \"appeal_process\": \"Since your dispute was approved and the charge has been reversed, an appeal is not necessary.\"\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Decision Presenter Agent\",\n    \"timestamp\": \"2024-06-13T15:50:00Z\"\n  }\n}"
+}

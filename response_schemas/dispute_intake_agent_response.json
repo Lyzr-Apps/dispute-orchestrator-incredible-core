@@ -1,0 +1,97 @@
+{
+  "agent_name": "Dispute Intake Agent",
+  "agent_id": "696531aaee6d749fb303cd3a",
+  "agent_purpose": "assistant",
+  "description": "Conducts conversational interview to gather dispute details and generate structured summary",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_summary": {
+        "transaction_date": "string",
+        "transaction_amount": "number",
+        "merchant_name": "string",
+        "dispute_reason": "string",
+        "dispute_category": "string",
+        "customer_statement": "string"
+      },
+      "additional_details": {
+        "supporting_evidence": [
+          "any"
+        ],
+        "previous_contact_with_merchant": "boolean",
+        "resolution_attempts": "string"
+      },
+      "intake_status": "string",
+      "missing_information": [
+        "string"
+      ],
+      "next_recommended_action": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_summary": {
+        "transaction_date": "2023-12-15",
+        "transaction_amount": 299,
+        "merchant_name": "TechGadgets",
+        "dispute_reason": "The customer was charged for a product that was never received despite being billed.",
+        "dispute_category": "service not provided",
+        "customer_statement": "I was charged $299 by TechGadgets on December 15th but I never received the product. I've contacted them three times with no response."
+      },
+      "additional_details": {
+        "supporting_evidence": [],
+        "previous_contact_with_merchant": true,
+        "resolution_attempts": "Customer contacted the merchant three times but received no response."
+      },
+      "intake_status": "NEEDS_MORE_INFO",
+      "missing_information": [
+        "Details or description of the product that was not received",
+        "Any order confirmation or receipt number",
+        "Any supporting evidence (e.g., emails, screenshots of attempts to contact, shipping information)"
+      ],
+      "next_recommended_action": "Please provide the details of the product you ordered and any confirmation or receipt number if available. If you have any supporting evidence such as confirmation emails or screenshots of your communication attempts, please share them to help process your dispute."
+    },
+    "metadata": {
+      "agent_name": "Dispute Intake Agent",
+      "timestamp": "2024-06-12T16:06:10Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-12T17:40:54.606022",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_summary": {
+        "transaction_date": "2023-12-15",
+        "transaction_amount": 299,
+        "merchant_name": "TechGadgets",
+        "dispute_reason": "The customer was charged for a product that was never received despite being billed.",
+        "dispute_category": "service not provided",
+        "customer_statement": "I was charged $299 by TechGadgets on December 15th but I never received the product. I've contacted them three times with no response."
+      },
+      "additional_details": {
+        "supporting_evidence": [],
+        "previous_contact_with_merchant": true,
+        "resolution_attempts": "Customer contacted the merchant three times but received no response."
+      },
+      "intake_status": "NEEDS_MORE_INFO",
+      "missing_information": [
+        "Details or description of the product that was not received",
+        "Any order confirmation or receipt number",
+        "Any supporting evidence (e.g., emails, screenshots of attempts to contact, shipping information)"
+      ],
+      "next_recommended_action": "Please provide the details of the product you ordered and any confirmation or receipt number if available. If you have any supporting evidence such as confirmation emails or screenshots of your communication attempts, please share them to help process your dispute."
+    },
+    "metadata": {
+      "agent_name": "Dispute Intake Agent",
+      "timestamp": "2024-06-12T16:06:10Z"
+    }
+  },
+  "test_passed": true
+}

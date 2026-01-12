@@ -1,0 +1,124 @@
+{
+  "agent_name": "Transaction Data Agent",
+  "agent_id": "6965315553963ad1e1150cef",
+  "agent_purpose": "parser",
+  "description": "Retrieves customer transaction data, payment history, and merchant dispute history from SQL database",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "customer_transactions": [
+        {
+          "transaction_id": "string",
+          "date": "string",
+          "amount": "number",
+          "merchant": "string",
+          "status": "string"
+        }
+      ],
+      "payment_history": [
+        {
+          "payment_date": "string",
+          "amount": "number",
+          "status": "string"
+        }
+      ],
+      "merchant_dispute_history": [
+        {
+          "dispute_id": "string",
+          "date": "string",
+          "outcome": "string",
+          "reason": "string"
+        }
+      ],
+      "query_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "customer_transactions": [
+        {
+          "transaction_id": "TX102839",
+          "date": "2024-12-15",
+          "amount": 299.0,
+          "merchant": "TechGadgets",
+          "status": "completed"
+        }
+      ],
+      "payment_history": [
+        {
+          "payment_date": "2024-12-16",
+          "amount": 299.0,
+          "status": "settled"
+        }
+      ],
+      "merchant_dispute_history": [
+        {
+          "dispute_id": "D40571",
+          "date": "2024-10-20",
+          "outcome": "resolved - customer favor",
+          "reason": "item not received"
+        },
+        {
+          "dispute_id": "D39987",
+          "date": "2024-08-05",
+          "outcome": "resolved - merchant favor",
+          "reason": "unauthorized transaction"
+        }
+      ],
+      "query_summary": "Retrieved customer's $299 transaction with TechGadgets on 2024-12-15, related payment history, and prior dispute history for TechGadgets involving item non-delivery and unauthorized transactions."
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-13T22:35:41Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-12T17:40:59.464472",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "customer_transactions": [
+        {
+          "transaction_id": "TX102839",
+          "date": "2024-12-15",
+          "amount": 299.0,
+          "merchant": "TechGadgets",
+          "status": "completed"
+        }
+      ],
+      "payment_history": [
+        {
+          "payment_date": "2024-12-16",
+          "amount": 299.0,
+          "status": "settled"
+        }
+      ],
+      "merchant_dispute_history": [
+        {
+          "dispute_id": "D40571",
+          "date": "2024-10-20",
+          "outcome": "resolved - customer favor",
+          "reason": "item not received"
+        },
+        {
+          "dispute_id": "D39987",
+          "date": "2024-08-05",
+          "outcome": "resolved - merchant favor",
+          "reason": "unauthorized transaction"
+        }
+      ],
+      "query_summary": "Retrieved customer's $299 transaction with TechGadgets on 2024-12-15, related payment history, and prior dispute history for TechGadgets involving item non-delivery and unauthorized transactions."
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-13T22:35:41Z"
+    }
+  },
+  "test_passed": true
+}

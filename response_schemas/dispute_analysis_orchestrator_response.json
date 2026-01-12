@@ -1,0 +1,98 @@
+{
+  "agent_name": "Dispute Analysis Orchestrator",
+  "agent_id": "6965318353963ad1e1150cf4",
+  "agent_purpose": "manager",
+  "description": "Coordinates dispute analysis by orchestrating sub-agents and generating preliminary approval/rejection decision",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "preliminary_decision": "string",
+      "decision_reasoning": "string",
+      "confidence_score": "number",
+      "transaction_findings": {
+        "summary": "string",
+        "key_data_points": [
+          "string"
+        ]
+      },
+      "sop_findings": {
+        "summary": "string",
+        "compliance_status": "string"
+      },
+      "recommended_next_steps": [
+        "string"
+      ],
+      "requires_manual_review": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "preliminary_decision": "NEEDS_REVIEW",
+      "decision_reasoning": "While the $299 charge from TechGadgets on Dec 15 is confirmed and the customer's claim aligns with a standard non-delivery dispute, the SOP eligibility criteria require both timely filing and mandatory documentation such as proof of contact attempts and delivery estimate/tracking evidence. The current case mentions that the customer contacted the merchant three times but lacks documented evidence (emails, chat logs, call records) required for compliance. Additionally, claim submission timeliness against expected delivery is not confirmed here. Thus, the case is flagged for manual review until required documentation and claim timing are validated.",
+      "confidence_score": 0.55,
+      "transaction_findings": {
+        "summary": "$299 transaction to TechGadgets on Dec 15 is confirmed as completed. Payment was successfully posted. No shipping or delivery data available in transaction records. Merchant shows prior disputes, one of which was resolved for non-delivery in favor of the customer.",
+        "key_data_points": [
+          "$299 payment to TechGadgets on 2023-12-15 (confirmed)",
+          "No available shipping/tracking records",
+          "Previous dispute for non-delivery with this merchant (customer-favorable outcome)"
+        ]
+      },
+      "sop_findings": {
+        "summary": "SOPs require documented proof of contact attempts and timely claim submission. Both are currently not verified in the available data. Documentation such as emails, call logs, or tracking data must be obtained before approving or rejecting.",
+        "compliance_status": "PARTIAL"
+      },
+      "recommended_next_steps": [
+        "Request from customer the emails, chat logs, or call logs showing the three contact attempts to the merchant.",
+        "Obtain order documentation and any expected delivery date or tracking info.",
+        "Verify claim submission date vs. time allowed in policy.",
+        "Escalate to manual review team for eligibility assessment upon receipt of documentation."
+      ],
+      "requires_manual_review": true
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Orchestrator",
+      "timestamp": "2024-06-18T10:35:27Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-12T17:41:36.425186",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "preliminary_decision": "NEEDS_REVIEW",
+      "decision_reasoning": "While the $299 charge from TechGadgets on Dec 15 is confirmed and the customer's claim aligns with a standard non-delivery dispute, the SOP eligibility criteria require both timely filing and mandatory documentation such as proof of contact attempts and delivery estimate/tracking evidence. The current case mentions that the customer contacted the merchant three times but lacks documented evidence (emails, chat logs, call records) required for compliance. Additionally, claim submission timeliness against expected delivery is not confirmed here. Thus, the case is flagged for manual review until required documentation and claim timing are validated.",
+      "confidence_score": 0.55,
+      "transaction_findings": {
+        "summary": "$299 transaction to TechGadgets on Dec 15 is confirmed as completed. Payment was successfully posted. No shipping or delivery data available in transaction records. Merchant shows prior disputes, one of which was resolved for non-delivery in favor of the customer.",
+        "key_data_points": [
+          "$299 payment to TechGadgets on 2023-12-15 (confirmed)",
+          "No available shipping/tracking records",
+          "Previous dispute for non-delivery with this merchant (customer-favorable outcome)"
+        ]
+      },
+      "sop_findings": {
+        "summary": "SOPs require documented proof of contact attempts and timely claim submission. Both are currently not verified in the available data. Documentation such as emails, call logs, or tracking data must be obtained before approving or rejecting.",
+        "compliance_status": "PARTIAL"
+      },
+      "recommended_next_steps": [
+        "Request from customer the emails, chat logs, or call logs showing the three contact attempts to the merchant.",
+        "Obtain order documentation and any expected delivery date or tracking info.",
+        "Verify claim submission date vs. time allowed in policy.",
+        "Escalate to manual review team for eligibility assessment upon receipt of documentation."
+      ],
+      "requires_manual_review": true
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Orchestrator",
+      "timestamp": "2024-06-18T10:35:27Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,170 @@
+{
+  "workflow_name": "Credit Card Dispute Analysis & Management System",
+  "description": "Complete workflow for credit card dispute intake, analysis, and decision presentation",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "Customer Dispute Input",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "dispute_intake_agent",
+      "type": "Agent",
+      "label": "Dispute Intake Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696531aaee6d749fb303cd3a",
+      "agent_name": "Dispute Intake Agent",
+      "position": {"x": 350, "y": 200}
+    },
+    {
+      "id": "analysis_orchestrator",
+      "type": "Agent",
+      "label": "Dispute Analysis Orchestrator",
+      "nodeCategory": "agent",
+      "agent_id": "6965318353963ad1e1150cf4",
+      "agent_name": "Dispute Analysis Orchestrator",
+      "is_manager": true,
+      "position": {"x": 650, "y": 200}
+    },
+    {
+      "id": "transaction_data_agent",
+      "type": "Agent",
+      "label": "Transaction Data Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6965315553963ad1e1150cef",
+      "agent_name": "Transaction Data Agent",
+      "is_subagent": true,
+      "manager_id": "6965318353963ad1e1150cf4",
+      "position": {"x": 900, "y": 100}
+    },
+    {
+      "id": "sop_compliance_agent",
+      "type": "Agent",
+      "label": "SOP Compliance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69653169ee6d749fb303cd31",
+      "agent_name": "SOP Compliance Agent",
+      "is_subagent": true,
+      "manager_id": "6965318353963ad1e1150cf4",
+      "has_knowledge_base": true,
+      "rag_id": "69653145979041509ac8f8ce",
+      "position": {"x": 900, "y": 300}
+    },
+    {
+      "id": "decision_presenter_agent",
+      "type": "Agent",
+      "label": "Decision Presenter Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696531c5ee6d749fb303cd3b",
+      "agent_name": "Decision Presenter Agent",
+      "position": {"x": 1150, "y": 200}
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Decision Output",
+      "nodeCategory": "end",
+      "position": {"x": 1400, "y": 200}
+    }
+  ],
+  "edges": [
+    {"source": "user_input", "target": "dispute_intake_agent"},
+    {"source": "dispute_intake_agent", "target": "analysis_orchestrator"},
+    {"source": "analysis_orchestrator", "target": "transaction_data_agent"},
+    {"source": "analysis_orchestrator", "target": "sop_compliance_agent"},
+    {"source": "transaction_data_agent", "target": "decision_presenter_agent"},
+    {"source": "sop_compliance_agent", "target": "decision_presenter_agent"},
+    {"source": "analysis_orchestrator", "target": "decision_presenter_agent"},
+    {"source": "decision_presenter_agent", "target": "output_node"}
+  ],
+  "agents": [
+    {
+      "agent_id": "696531aaee6d749fb303cd3a",
+      "name": "Dispute Intake Agent",
+      "type": "Independent",
+      "description": "Conducts conversational interview with customer to understand dispute details",
+      "trigger": "Chat input on Dispute Portal",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "response_schema": "response_schemas/dispute_intake_agent_response.json"
+    },
+    {
+      "agent_id": "6965318353963ad1e1150cf4",
+      "name": "Dispute Analysis Orchestrator",
+      "type": "Manager",
+      "description": "Coordinates transaction data retrieval and SOP compliance check, aggregates findings",
+      "trigger": "Analyze Dispute button on Case Summary Screen",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "6965315553963ad1e1150cef",
+          "name": "Transaction Data Agent"
+        },
+        {
+          "id": "69653169ee6d749fb303cd31",
+          "name": "SOP Compliance Agent"
+        }
+      ],
+      "response_schema": "response_schemas/dispute_analysis_orchestrator_response.json"
+    },
+    {
+      "agent_id": "6965315553963ad1e1150cef",
+      "name": "Transaction Data Agent",
+      "type": "Sub-Agent",
+      "description": "Converts dispute context into SQL queries and retrieves transaction data",
+      "trigger": "Auto (via Manager)",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["Transaction Database (SQL)"],
+      "response_schema": "response_schemas/transaction_data_agent_response.json"
+    },
+    {
+      "agent_id": "69653169ee6d749fb303cd31",
+      "name": "SOP Compliance Agent",
+      "type": "Sub-Agent",
+      "description": "Searches SOP knowledge base for applicable policies and eligibility criteria",
+      "trigger": "Auto (via Manager)",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "knowledge_base": {
+        "rag_id": "69653145979041509ac8f8ce",
+        "rag_name": "creditcarddisputesopknowledgebasepxa7",
+        "name": "Credit Card Dispute SOP Knowledge Base"
+      },
+      "response_schema": "response_schemas/sop_compliance_agent_response.json"
+    },
+    {
+      "agent_id": "696531c5ee6d749fb303cd3b",
+      "name": "Decision Presenter Agent",
+      "type": "Independent",
+      "description": "Transforms technical analysis into customer-friendly explanation with next steps",
+      "trigger": "Present Decision button on Analysis Results Screen",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "response_schema": "response_schemas/decision_presenter_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "69653145979041509ac8f8ce",
+      "rag_name": "creditcarddisputesopknowledgebasepxa7",
+      "name": "Credit Card Dispute SOP Knowledge Base",
+      "description": "Standard Operating Procedures for credit card dispute resolution"
+    }
+  ],
+  "created_at": "2026-01-12T00:00:00Z",
+  "status": "complete"
+}

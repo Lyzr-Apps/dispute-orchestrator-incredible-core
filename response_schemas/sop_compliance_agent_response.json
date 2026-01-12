@@ -1,0 +1,162 @@
+{
+  "agent_name": "SOP Compliance Agent",
+  "agent_id": "69653169ee6d749fb303cd31",
+  "agent_purpose": "research",
+  "description": "Searches SOP knowledge base for dispute resolution policies, eligibility criteria, and required documentation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "applicable_policies": [
+        {
+          "policy_id": "string",
+          "policy_name": "string",
+          "description": "string"
+        }
+      ],
+      "eligibility_criteria": [
+        {
+          "criterion": "string",
+          "is_met": "boolean",
+          "notes": "string"
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "string",
+          "description": "string",
+          "mandatory": "boolean"
+        }
+      ],
+      "compliance_summary": "string",
+      "sources": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "applicable_policies": [
+        {
+          "policy_id": "ND-001",
+          "policy_name": "Non-Delivery Dispute Policy",
+          "description": "Policy governing disputes where goods or services were paid for but not delivered as agreed."
+        }
+      ],
+      "eligibility_criteria": [
+        {
+          "criterion": "Transaction amount meets minimum requirement",
+          "is_met": true,
+          "notes": "The disputed charge is $299; there is no indication of a minimum threshold that is not met."
+        },
+        {
+          "criterion": "Dispute submitted within the allowed timeframe (typically 30-60 days from transaction date)",
+          "is_met": true,
+          "notes": "Claim filed at 28 days, which is within the standard eligible period."
+        },
+        {
+          "criterion": "Merchant has been contacted but has not responded or resolved the issue",
+          "is_met": true,
+          "notes": "Merchant has been contacted 3 times with no response."
+        },
+        {
+          "criterion": "Proof of non-delivery (no receipt of goods/services)",
+          "is_met": true,
+          "notes": "Claim is for non-delivery; documentation required to support this."
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "Proof of Transaction",
+          "description": "Evidence of the transaction, such as a receipt or bank statement.",
+          "mandatory": true
+        },
+        {
+          "document_type": "Communication Attempts",
+          "description": "Copies of emails, chat logs, or records showing attempts to contact the merchant.",
+          "mandatory": true
+        },
+        {
+          "document_type": "Non-Delivery Statement",
+          "description": "Statement or affidavit affirming that the goods/services were not received.",
+          "mandatory": true
+        }
+      ],
+      "compliance_summary": "All eligibility criteria for a non-delivery dispute are met based on the information provided. Ensure that mandatory documentation is submitted to proceed with the claim.",
+      "sources": [
+        "Standard Operating Procedure: Non-Delivery Dispute Resolution Policy (ND-001)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-20T10:52:13Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-12T17:41:07.936442",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "applicable_policies": [
+        {
+          "policy_id": "ND-001",
+          "policy_name": "Non-Delivery Dispute Policy",
+          "description": "Policy governing disputes where goods or services were paid for but not delivered as agreed."
+        }
+      ],
+      "eligibility_criteria": [
+        {
+          "criterion": "Transaction amount meets minimum requirement",
+          "is_met": true,
+          "notes": "The disputed charge is $299; there is no indication of a minimum threshold that is not met."
+        },
+        {
+          "criterion": "Dispute submitted within the allowed timeframe (typically 30-60 days from transaction date)",
+          "is_met": true,
+          "notes": "Claim filed at 28 days, which is within the standard eligible period."
+        },
+        {
+          "criterion": "Merchant has been contacted but has not responded or resolved the issue",
+          "is_met": true,
+          "notes": "Merchant has been contacted 3 times with no response."
+        },
+        {
+          "criterion": "Proof of non-delivery (no receipt of goods/services)",
+          "is_met": true,
+          "notes": "Claim is for non-delivery; documentation required to support this."
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "Proof of Transaction",
+          "description": "Evidence of the transaction, such as a receipt or bank statement.",
+          "mandatory": true
+        },
+        {
+          "document_type": "Communication Attempts",
+          "description": "Copies of emails, chat logs, or records showing attempts to contact the merchant.",
+          "mandatory": true
+        },
+        {
+          "document_type": "Non-Delivery Statement",
+          "description": "Statement or affidavit affirming that the goods/services were not received.",
+          "mandatory": true
+        }
+      ],
+      "compliance_summary": "All eligibility criteria for a non-delivery dispute are met based on the information provided. Ensure that mandatory documentation is submitted to proceed with the claim.",
+      "sources": [
+        "Standard Operating Procedure: Non-Delivery Dispute Resolution Policy (ND-001)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-20T10:52:13Z"
+    }
+  },
+  "test_passed": true
+}
